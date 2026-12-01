@@ -1,15 +1,15 @@
 # Set to nil when packaging a release, 
 # or the long commit tag for the specific git branch
-%define		commit_tag d9995453d778e53ede135180ab5bb90fe91508b0
+%define		commit_tag %{nil}
 %define		gitdate	20260630
 
 Summary:	      The official MusicBrainz tagger
 Name:	picard
-Version:	3.0.0
+Version:	3.0.6
 # When using a commit_tag (i.e. not %%{nil}) add a commit date 
 # decoration ~0.yyyyMMdd. to Release number
-Release:	 ~0.%{gitdate}.1
-License:		GPLv2+
+Release:	 1
+License:		GPL-2.0-or-later
 Group:	Sound
 Url:		https://picard.musicbrainz.org/
 #Source0:	      https://data.musicbrainz.org/pub/musicbrainz/%%name/%%name-%%version.tar.gz
@@ -20,7 +20,6 @@ Source0:	https://github.com/metabrainz/picard/archive/%{commit_tag}.tar.gz#/%{na
 Source0:	https://github.com/metabrainz/picard/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 %endif
 Source100:	picard.rpmlintrc
-
 BuildRequires:		gettext
 BuildRequires:		mutagen
 BuildRequires:		pkgconfig(libdiscid)
@@ -67,17 +66,17 @@ Next Generation.
 %doc AUTHORS.txt 
 %license COPYING.txt
 %{_bindir}/%{name}
-%{_bindir}/%{name}-plugins
+%{_bindir}/%{name}-cli
 %{_datadir}/applications/org.musicbrainz.Picard.desktop
 %{_datadir}/metainfo/org.musicbrainz.Picard.appdata.xml
 %{python_sitearch}/%{name}
-%{python_sitearch}/%{name}-%{version}b5.dist-info
+%{python_sitearch}/%{name}-%{version}.dist-info
 %{_iconsdir}/hicolor/*/apps/*
 
 #----------------------------------------------------------------------------
 
 %prep
-%autosetup -p1 -n %{name}-release-%{version}b5
+%autosetup -p1 -n %{name}-%{version}
 
 
 %build
